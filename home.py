@@ -1,3 +1,4 @@
+from pathlib import Path
 import streamlit as st
 import base64
 
@@ -133,6 +134,26 @@ def home():
     
     st.write(f"""<div class="subtitle" style="text-align: center;">🚀 Vous pouvez voir mes projets, ci-dessous </div>""", unsafe_allow_html=True)
 
+
+    st.subheader("Télémarketing bancaire : quels clients cibler ?")
+    st.write("**Question.** Quels profils souscrivent le plus souvent à un dépôt à terme et le ciblage reste-t-il fiable dans le temps ?")
+    st.write("**Méthode.** Analyse de 45 211 observations du jeu UCI Bank Marketing, comparaison des taux par segment et de quatre modèles. La durée d’appel est exclue du ciblage préalable.")
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Souscription globale", "11,7 %")
+    c2.metric("AUC boosting · test aléatoire", "0,804")
+    c3.metric("AUC boosting · test temporel", "0,588")
+    with st.expander("Résultats et recommandations"):
+        st.write("Les étudiants affichent 28,7 % de souscriptions et les retraités 22,8 %. Le taux est de 16,7 % sans prêt immobilier et de 7,7 % avec prêt.")
+        st.write("Au seuil retenu sur le test aléatoire, 857 contacts sélectionnés représentent 12,6 % du test. La précision atteint 46,8 % et le rappel 50,5 %.")
+        st.write("Ces résultats sont descriptifs. La baisse de performance sur le test temporel motive une validation sur de nouvelles campagnes, un suivi de dérive et un pilote avec groupe témoin.")
+    project_folder = Path(__file__).resolve().parent
+    for filename, label, mime in [
+        ("telemarketing-bancaire.pdf", "Télécharger le poster", "application/pdf"),
+        ("Pipeline_analyse_bank_marketing.ipynb", "Télécharger le notebook", "application/json"),
+    ]:
+        st.download_button(label, (project_folder / filename).read_bytes(), file_name=filename, mime=mime)
+    st.markdown("[Données UCI Bank Marketing](https://doi.org/10.24432/C5K306)")
+    st.write("---")
 
     tabs = st.tabs(["Machine Learning", "Tableau de bord", "Web Scraping"])
 
